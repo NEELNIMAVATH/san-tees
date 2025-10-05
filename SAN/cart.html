@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - San Tees</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.ico" alt="San Tees Logo" height="40"></a>
+            <span>San Tees</span>
+        </div>
+        <ul style="list-style:none; display:flex; align-items:center; gap:15px;">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            <li id="user-link"><a href="#">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+
+
+<main style="padding: 20px;">
+    <h1>Your Cart</h1>
+    <div id="cart-items"></div>
+    <p id="total-price" style="margin-top: 20px; font-weight: bold;"></p>
+</main>
+
+<script src="script.js"></script>
+<script>
+function renderCart() {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartDiv = document.getElementById('cart-items');
+    cartDiv.innerHTML = '';
+    let total = 0;
+    if(cart.length === 0){
+        cartDiv.innerHTML = '<p>Your cart is empty.</p>';
+    } else {
+        cart.forEach((item, index) => {
+            total += item.price * item.quantity;
+            cartDiv.innerHTML += `
+                <div style="background:#fff; padding:10px; margin:10px 0;">
+                    <p><strong>${item.name}</strong> (${item.size})</p>
+                    <p>Price: ₹${item.price} | Quantity: ${item.quantity}</p>
+                    <button onclick="removeFromCart(${index})" style="padding:5px; background:red; color:#fff; border:none;">Remove</button>
+                </div>
+            `;
+        });
+    }
+    document.getElementById('total-price').innerText = 'Total: ₹' + total;
+}
+
+function removeFromCart(index){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

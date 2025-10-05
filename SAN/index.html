@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Tees</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.ico" alt="San Tees Logo" height="40"></a>
+            <span>San Tees</span>
+        </div>
+        <ul style="list-style:none; display:flex; align-items:center; gap:15px;">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            <li id="user-link"><a href="#">Login</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+
+
+<!-- Banner -->
+<section class="banner">
+    <img src="images/banner1.jpg" alt="Big Sale Banner">
+</section>
+
+<!-- Products -->
+<section class="products">
+    <div class="product-card">
+        <img src="images/tshirt1.jpg" alt="T-shirt 1">
+        <h3>Men's Casual T-Shirt</h3>
+        <p>₹499</p>
+        <button onclick="addToCart('Men\'s Casual T-Shirt', 499)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <img src="images/tshirt2.jpg" alt="T-shirt 2">
+        <h3>Women's Printed T-Shirt</h3>
+        <p>₹599</p>
+        <button onclick="addToCart('Women\'s Printed T-Shirt', 599)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <img src="images/tshirt3.jpg" alt="T-shirt 3">
+        <h3>Men's Polo T-Shirt</h3>
+        <p>₹699</p>
+        <button onclick="addToCart('Men\'s Polo T-Shirt', 699)">Add to Cart</button>
+    </div>
+    <div class="product-card">
+        <img src="images/tshirt4.jpg" alt="T-shirt 4">
+        <h3>Women's Casual T-Shirt</h3>
+        <p>₹549</p>
+        <button onclick="addToCart('Women\'s Casual T-Shirt', 549)">Add to Cart</button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 San Tees. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
